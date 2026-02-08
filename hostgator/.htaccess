@@ -1,0 +1,27 @@
+# Configuración para frontend estático en HostGator
+RewriteEngine On
+
+# Página de inicio
+DirectoryIndex index.html
+
+# Ocultar listado de directorios
+Options -Indexes
+
+# Habilitar compresión GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache de archivos estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# Proteger archivos sensibles
+<Files ".htaccess">
+    Order Allow,Deny
+    Deny from all
+</Files>

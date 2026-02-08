@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargador de YouTube</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📥 Descargador de Videos de YouTube</h1>
+        <p class="subtitle">Descarga videos en MP4 o audio en MP3</p>
+        
+        <form id="downloadForm">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="videoUrl" 
+                    placeholder="Pega aquí la URL de YouTube..." 
+                    required
+                >
+            </div>
+            
+            <div class="format-selection">
+                <label>
+                    <input type="radio" name="format" value="mp4" checked>
+                    <span>🎬 Video (MP4)</span>
+                </label>
+                <label>
+                    <input type="radio" name="format" value="mp3">
+                    <span>🎵 Audio (MP3)</span>
+                </label>
+            </div>
+            
+            <div class="quality-selection">
+                <label for="quality">Calidad:</label>
+                <select id="quality" name="quality">
+                    <option value="720p">720p (Recomendado - Rápido)</option>
+                    <option value="1080p">1080p (Alta calidad)</option>
+                    <option value="best">Máxima calidad (Más lento)</option>
+                </select>
+            </div>
+            
+            <button type="submit" id="downloadBtn">
+                Descargar
+            </button>
+        </form>
+        
+        <div id="status" class="status hidden"></div>
+        <div id="result" class="result hidden"></div>
+        
+    </div>
+    
+    <script src="app-api-v2.js"></script>
+</body>
+</html>

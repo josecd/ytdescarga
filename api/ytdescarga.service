@@ -1,0 +1,15 @@
+[Unit]
+Description=YouTube Downloader API
+After=network.target
+
+[Service]
+Type=simple
+User=jose
+WorkingDirectory=/home/jose/Documentos/yt
+Environment="PATH=/home/jose/.nvm/versions/node/v24.13.0/bin:/home/jose/Documentos/yt/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/home/jose/Documentos/yt/venv/bin/python /home/jose/Documentos/yt/app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,74 @@
+═══════════════════════════════════════════════════════════════════
+  EXPORTAR COOKIES DE YOUTUBE
+═══════════════════════════════════════════════════════════════════
+
+YouTube requiere cookies de sesión para descargar videos.
+
+OPCIÓN 1: EXTENSIÓN DE CHROME (MÁS FÁCIL)
+═══════════════════════════════════════════════════════════════════
+
+1. Instala la extensión "Get cookies.txt LOCALLY":
+   https://chrome.google.com/webstore/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc
+
+2. Ve a youtube.com e inicia sesión
+
+3. Haz clic en el icono de la extensión
+
+4. Descarga el archivo cookies.txt
+
+5. Renombra a: youtube_cookies.txt
+
+6. Sube al servidor:
+   scp youtube_cookies.txt jose@192.168.1.18:/home/jose/Documentos/yt/
+
+
+OPCIÓN 2: FIREFOX (CON EXTENSIÓN)
+═══════════════════════════════════════════════════════════════════
+
+1. Instala "cookies.txt":
+   https://addons.mozilla.org/firefox/addon/cookies-txt/
+
+2. Ve a youtube.com e inicia sesión
+
+3. Clic en el icono de la extensión → Export
+
+4. Guarda como youtube_cookies.txt
+
+5. Sube al servidor (mismo comando)
+
+
+OPCIÓN 3: MANUAL CON YT-DLP (SI TIENES CHROME EN TU MAC)
+═══════════════════════════════════════════════════════════════════
+
+En tu Mac:
+
+yt-dlp --cookies-from-browser chrome --cookies youtube_cookies.txt https://www.youtube.com/watch?v=jNQXAC9IVRw
+
+Luego sube el archivo generado al servidor.
+
+
+═══════════════════════════════════════════════════════════════════
+VERIFICAR QUE FUNCIONA
+═══════════════════════════════════════════════════════════════════
+
+En el servidor Ubuntu:
+
+cd /home/jose/Documentos/yt
+ls -la youtube_cookies.txt
+
+Debería existir el archivo.
+
+Reinicia la API y prueba de nuevo.
+
+
+═══════════════════════════════════════════════════════════════════
+NOTAS IMPORTANTES
+═══════════════════════════════════════════════════════════════════
+
+• Las cookies expiran después de un tiempo (semanas/meses)
+• Cuando dejen de funcionar, repite el proceso
+• NO compartas el archivo de cookies (contiene tu sesión)
+• El archivo debe llamarse exactamente: youtube_cookies.txt
+
+
+═══════════════════════════════════════════════════════════════════
